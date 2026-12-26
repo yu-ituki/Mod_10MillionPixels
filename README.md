@@ -7,8 +7,13 @@ https://store.steampowered.com/app/4738100
 # 公開中のMod
 ## TenMillionPixelsLowMem
 10 Million Pixels のメモリ使用量が異常に多い（4〜6 GB 以上になる）問題を軽減する省メモリ化Modです。  
-ゲーム本体の挙動やセーブデータ形式には手を加えず、未使用レガシーデータの生成停止や到達不能な外枠エリアの物理メモリ解放などにより、**約 4.3 GB → 約 1.7 GB**（実測）まで物理メモリ消費を削減します。  
+ゲーム本体の挙動やセーブデータ形式には手を加えず、未使用レガシーデータの生成停止や到達不能な外枠エリアの物理メモリ解放などにより、**約 4.3 GB → 約 1.2〜1.7 GB**（実測）まで物理メモリ消費を削減します。  
 詳細は[こちら](./src/README.md)に書いてます。  
+
+## TenMillionPixelsSmartHoming
+終盤（デフォルト：ゴールデンピクセル発見済み ＆ 90% 以上クリア）に細かく散らばった残りピクセルを掃除するためのスマート・ホーミング＋スタック時ワープModです。  
+空振りしたボールが最寄りの掘削可能ピクセルへ自動で追尾し、複雑な岩盤で詰まったボールは残存ピクセルの隣へワープして片付けてくれます（`F7` でいつでも ON/OFF 可能）。  
+詳細は[こちら](./src/SmartHoming/README.md)に書いてます。  
 
 # 導入方法
 まずは [BepInEx 5 (x64)](https://github.com/BepInEx/BepInEx/releases) をダウンロードしてきてください。  
@@ -31,9 +36,11 @@ https://store.steampowered.com/app/4738100
 
 1. `config.bat` を編集し、自身のゲームインストールフォルダのパスを記載してください（引数でパスを渡すこともできます）。  
 2. `config.bat` を実行してください（`LocalPaths.props` が生成されます）。  
-3. `dotnet build src\TenMillionPixelsLowMem.csproj -c Release` または Visual Studio で `TenMillionPixelsLowMem.sln` を開いてビルドしてください。  
+3. 以下のようにビルドしてください（Visual Studio で `TenMillionPixelsLowMem.sln` を開いてビルドすることもできます）。  
+   - 省メモリ Mod: `dotnet build src\TenMillionPixelsLowMem.csproj -c Release`
+   - スマート・ホーミング Mod: `dotnet build src\SmartHoming\TenMillionPixelsSmartHoming.csproj -c Release`
 
-ビルド後に生成される `TenMillionPixelsLowMem.dll` を `BepInEx/plugins/TenMillionPixelsLowMem` フォルダにコピーすれば動きます。  
+ビルド後に生成される各 DLL を `BepInEx/plugins/` 配下にコピーすれば動きます。  
 
 # その他
 その他不明点があれば[こちら](https://x.com/ituki_yu)に質問してきてください。  
